@@ -270,8 +270,8 @@
 			<div class="pb-3">
 				<p>
 					I'm making <a class="link-accent" href="https://www.bosch.com/research/">
-						Bosch Research</a
-					>
+						Bosch Research
+					</a>
 					more digital by building developer tools for common developer tasks, coaching my team so everyone
 					has the right context to work effectively, and mentoring researchers to improve their software
 					skills.
