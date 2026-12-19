@@ -7,10 +7,11 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
 	plugins: [
+		// Blog posts in src/posts are plain Markdown, compiled to Svelte components by mdsvex.
+		// It registers `.md` with SvelteKit itself; smart_punctuation keeps 0.x's curly quotes.
+		mdsvex({ extensions: ['.md'], smart_punctuation: true }),
 		sveltekit({
-			// Blog posts in src/posts are plain Markdown, compiled to Svelte components by mdsvex.
-			extensions: ['.svelte', '.md'],
-			preprocess: [vitePreprocess(), mdsvex({ extensions: ['.md'] })],
+			preprocess: vitePreprocess(),
 
 			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
 			adapter: adapter(),

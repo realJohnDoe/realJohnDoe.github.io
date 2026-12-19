@@ -63,14 +63,14 @@ building and used it for a year instead.
 That year turned out to be important groundwork. It taught me two things I couldn't have
 reasoned my way to from a blank page.
 
-**Mobile is where this is decided.** Obsidian is excellent on the desktop, but I use these
+*Mobile is where this is decided.* Obsidian is excellent on the desktop, but I use these
 tools mostly on a phone. TaskNotes does a good job there — the limit isn't the plugin, it's
 that a plugin has to work through Obsidian's own interface. Small things end up taking a
 couple of taps more than they would in [Google Calendar](https://calendar.google.com) or
 Todoist, and those taps add up when you're capturing something quickly. That gap is the
 biggest single reason I eventually built something of my own.
 
-**Recurrence has to stay readable.** iCal ([RFC 5545](https://datatracker.ietf.org/doc/html/rfc5545))
+*Recurrence has to stay readable.* iCal ([RFC 5545](https://datatracker.ietf.org/doc/html/rfc5545))
 is the standard, and it's capable — my whole calendar could probably be encoded as its
 `RRULE`, `RDATE`, and `EXDATE` strings. But those strings are built for machines:
 `FREQ=MONTHLY;BYDAY=1FR,2FR` is no fun to hand-edit, and the messy real cases only get
@@ -87,7 +87,7 @@ plugin couldn't reach.
 So this spring I started over on my phone, in a single very long chat session with
 [Claude](https://claude.ai) — which turned out to be good enough at spinning up working
 web prototypes that I could design by using, not just by sketching. I built one I called
-**plaintext-os** and iterated on it something like a hundred times — most of those on one
+*plaintext-os* and iterated on it something like a hundred times — most of those on one
 question, what the frontmatter should actually look like, and the rest on making it
 usable. Somewhere in the middle it got the name Meridian.
 
@@ -100,7 +100,7 @@ could keep building on.
   <figcaption>An early version from that chat, by then already called Meridian — one of about a hundred iterations built on my phone.</figcaption>
 </figure>
 
-On **2026-05-22** I moved to a desktop, set the prototype aside, and started a proper
+On *2026-05-22* I moved to a desktop, set the prototype aside, and started a proper
 repository: React, TypeScript, Tailwind, shadcn/ui, Vite. The first day's commits
 scaffold the app, wire up GitHub Pages, and
 [turn it into a PWA](https://github.com/realJohnDoe/meridian/commit/a23d5ab) — a
@@ -127,17 +127,17 @@ half-considered deleting it again.
   <figcaption>The recurrence debugger: source YAML on the left, its expanded occurrences on the right. Cheap to build, and it turned opaque expansion bugs into something I could just look at.</figcaption>
 </figure>
 
-On **2026-06-03** entries gained
+On *2026-06-03* entries gained
 [participants](https://github.com/realJohnDoe/meridian/commit/48506fb) — you tag people
 on an entry, and later you can filter the whole calendar down to one person. This is the
 shared-family-calendar idea from the very beginning finally showing up in the app:
 everyone on the same kitchen calendar, no accounts required.
 
-On **2026-06-11** entries stopped living only on my laptop:
+On *2026-06-11* entries stopped living only on my laptop:
 [GitHub became a storage backend](https://github.com/realJohnDoe/meridian/commit/0057d2a),
 followed within days by auto-sync, conflict detection, and a vault switcher.
 
-On **2026-06-16** the description field
+On *2026-06-16* the description field
 [became a real editor](https://github.com/realJohnDoe/meridian/commit/4e7b9f1) —
 [CodeMirror 6](https://codemirror.net/), with wikilinks rendering as inline chips and
 checkboxes you can actually click.
@@ -162,21 +162,21 @@ And underneath those, a harder one: most people have never heard of a backlink �
 wikilink, for that matter. I was about to ship an app whose central concepts needed a
 glossary.
 
-So on **2026-06-20** I removed vocabulary rather than adding it, and inverted the links
+So on *2026-06-20* I removed vocabulary rather than adding it, and inverted the links
 while I was at it. The old `topics` field had each entry point _up_ to the categories it
 belonged to; the new
 [`items` field](https://github.com/realJohnDoe/meridian/commit/d6d9f39) has each entry
 point _down_ to the entries beneath it. So an entry now simply shows its items, plus a
 _listed on_ row for the lists it appears on — and the whole model collapsed into one
-sentence: **every entry is a list**.
+sentence: *every entry is a list*.
 
 | Entry       | Is a list with…                               | Its items are usually…      |
 | ----------- | --------------------------------------------- | --------------------------- |
-| **Task**    | a `done` property                             | subtasks                    |
-| **Project** | a `done` property                             | tasks                       |
-| **Event**   | a `date`, plus optional `time` and `duration` | agenda points or follow-ups |
-| **Tag**     | —                                             | everything tagged with it   |
-| **Note**    | no special properties                         | related entries             |
+| *Task*    | a `done` property                             | subtasks                    |
+| *Project* | a `done` property                             | tasks                       |
+| *Event*   | a `date`, plus optional `time` and `duration` | agenda points or follow-ups |
+| *Tag*     | —                                             | everything tagged with it   |
+| *Note*    | no special properties                         | related entries             |
 
 A project is a task whose items are tasks. A tag is simply a list of everything filed
 under it. A backlink is just "the lists this appears on" — a phrase that needs no
@@ -192,7 +192,7 @@ _do I want to track whether this is done?_ — which is a question you can actua
 </figure>
 
 An entry can also sit on several lists at once, and that makes possible something I use
-constantly. We keep a list called **This Week** for things we want to finish this week
+constantly. We keep a list called *This Week* for things we want to finish this week
 but don't want to pin to a day yet. "Pizza" sits on _This Week_ and on _Cooking_ at the
 same time. A strict hierarchy can't do that — Pizza would have to live in one place. Tags
 always could, which is exactly why I loved them and wanted them to be first-class; in
