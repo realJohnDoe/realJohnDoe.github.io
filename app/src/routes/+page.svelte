@@ -6,6 +6,7 @@
 	import campfireImg from '#lib/images/campfire-game.jpg';
 	import prSizeImg from '#lib/images/pr-labels.jpg';
 	import ideaCraftImg from '#lib/images/idea-craft.jpg';
+	import scaleOfEconomyImg from '#lib/images/scale-of-economy.jpg';
 	import timeLineImg from '#lib/images/time-lines-edited.jpg';
 	import meridianAgendaImg from '#lib/images/meridian-agenda.jpg';
 	import meridianCalendarImg from '#lib/images/meridian-calendar.jpg';
@@ -135,6 +136,19 @@
 			description: 'A GitHub Action to label and comment pull requests depending on their size.',
 			links: links('https://github.com/boschresearch/pr-size-labeler'),
 			technologies: [techButtons.githubActions, techButtons.javascript]
+		},
+		{
+			image: scaleOfEconomyImg,
+			title: 'Scale of Economy',
+			description:
+				'Zoom through orders of magnitude, from a single person up to a billion, to compare the sizes of families, companies, and countries, by headcount or by daily revenue.',
+			links: own('scale-of-economy'),
+			technologies: [
+				techButtons.claude,
+				techButtons.typescript,
+				techButtons.react,
+				techButtons.tailwind
+			]
 		},
 		{
 			image: timeLineImg,
