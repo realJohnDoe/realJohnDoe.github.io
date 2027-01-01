@@ -14,6 +14,7 @@
 	import rentenlueckeImg from '#lib/images/rentenluecke.jpg';
 	import tracemapImg from '#lib/images/tracemap.jpg';
 	import structraImg from '#lib/images/structra.jpg';
+	import gitGrowImg from '#lib/images/git-grow.jpg';
 	import workshopImg from '#lib/images/workshop-board.jpg';
 	import openIconColored from '#lib/images/open-colored.svg';
 	import githubIconColored from '#lib/images/github-colored.svg';
@@ -105,6 +106,14 @@
 				techButtons.python,
 				techButtons.react
 			]
+		},
+		{
+			image: gitGrowImg,
+			title: 'git-grow',
+			description:
+				"Plays back a repository's history as a growing tree of directories and files, to show who worked where and when.",
+			links: own('git-grow'),
+			technologies: [techButtons.claude, techButtons.typescript, techButtons.svelte]
 		},
 		{
 			image: workshopImg,
