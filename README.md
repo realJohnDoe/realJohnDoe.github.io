@@ -29,3 +29,14 @@ npm ci --prefix app
 ```bash
 npm run dev --prefix app
 ```
+
+## Updating the project screenshots
+
+After restyling a side project, retake its card on the homepage and check the result:
+
+```bash
+npm run screenshots --prefix app
+```
+
+See [`app/scripts/screenshots.js`](app/scripts/screenshots.js) for shooting single projects
+and the one-time browser install.
