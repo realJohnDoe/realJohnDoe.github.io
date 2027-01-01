@@ -4,21 +4,19 @@
  *   npm run screenshots                       # all of them
  *   npm run screenshots -- tracemap time      # only some (names in `shots` below)
  *
- * Needs Chromium once: `npx playwright install chromium`. Every project with a dark theme is shot
+ * Needs Chromium once: `npx playwright install chromium`, and access to i.ytimg.com for the Kenpo
+ * video. Every project with a dark theme is shot
  * in it. Look at the result before committing: a restyled site may need its steps here updated,
  * and git-grow and the Workshop board show live data, so they change on every run.
  */
 import { existsSync } from 'node:fs';
-import { readFile, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const images = new URL('../src/lib/images/', import.meta.url);
 const pages = 'https://realjohndoe.github.io';
 const meridian = 'https://meridian.realjohndoe.workers.dev';
-// The YouTube player, for where youtube.com can't be reached.
-const videoStill = new URL('./kenpo-video-still.jpg', import.meta.url);
-
 // Claude Code cloud sessions: a preinstalled Chromium, and HTTPS only through a proxy.
 const preinstalled = '/opt/pw-browsers/chromium';
 const proxy = process.env.HTTPS_PROXY;
@@ -51,7 +49,7 @@ async function open(url, width, height, { time, ...options } = {}) {
 const settle = (page) => page.waitForTimeout(1500);
 
 /** @param {Buffer} png */
-const dataUrl = (png, type = 'png') => `data:image/${type};base64,${png.toString('base64')}`;
+const dataUrl = (png) => `data:image/png;base64,${png.toString('base64')}`;
 
 /**
  * Lays out `body` on a canvas of the given size and saves it as `<name>.jpg`.
@@ -134,19 +132,21 @@ const shots = {
 	async kenpo() {
 		const url = `${pages}/kenpo-notes/1-techniques/delayed-sword-%E2%8F%B0%E2%9A%94%EF%B8%8F`;
 		const page = await open(url, 790, 522, { deviceScaleFactor: 1090 / 790 });
+		// The embedded player doesn't render reliably in headless Chromium, so draw the video's
+		// current thumbnail and a play button over it.
 		const player = page.locator('iframe').first();
-		const youtube = await page.request.get('https://www.youtube.com/favicon.ico').catch(() => null);
-		let overlay = '';
-		if (!youtube?.ok()) {
-			const box = await player.boundingBox();
-			if (!box) throw new Error('no video on the page');
-			const [x, y, width, height] = [box.x, box.y, box.width, box.height].map(
-				(value) => (value * 1090) / 790
-			);
-			overlay = `<img src="${dataUrl(await readFile(videoStill), 'jpeg')}"
-				style="position:absolute;left:${x}px;top:${y}px;width:${width}px;height:${height}px;object-fit:cover">`;
-			console.warn('kenpo: YouTube is unreachable, using the saved video still');
-		}
+		const video = (await player.getAttribute('src'))?.match(/embed\/([\w-]+)/)?.[1];
+		const box = await player.boundingBox();
+		if (!video || !box) throw new Error('no YouTube video on the page');
+		const [x, y, width, height] = [box.x, box.y, box.width, box.height].map(
+			(value) => (value * 1090) / 790
+		);
+		const overlay = `<div style="position:absolute;left:${x}px;top:${y}px;width:${width}px;height:${height}px">
+			<img src="https://i.ytimg.com/vi/${video}/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover">
+			<svg viewBox="0 0 68 48" width="94" style="position:absolute;left:50%;top:50%;translate:-50% -50%">
+				<rect width="68" height="48" rx="12" fill="#f00" /><path d="M27 14v20l18-10z" fill="#fff" />
+			</svg>
+		</div>`;
 		await saveFramed('kenpo-notes', await page.screenshot(), overlay);
 	},
 
