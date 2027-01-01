@@ -60,7 +60,10 @@
 			title: 'Meridian',
 			description:
 				'A calendar, task manager, and notes app where every entry is a plain Markdown file.',
-			links: own('meridian'),
+			links: links(
+				'https://github.com/realJohnDoe/meridian',
+				'https://meridian.realjohndoe.workers.dev'
+			),
 			technologies: [
 				techButtons.claude,
 				techButtons.typescript,
