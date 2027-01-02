@@ -1,4 +1,5 @@
 <script>
+	import { activityLine } from './activity';
 	import TechButton from './TechButton.svelte';
 
 	/**
@@ -6,6 +7,7 @@
 	 * @property {string} [image]
 	 * @property {string[]} [images] - A row of portrait phone screenshots, shown instead of the single `image`.
 	 * @property {string} title
+	 * @property {import('./activity').Activity[string]} [activity] - Recent merges in its repository.
 	 * @property {boolean} [archived] - Marks a project that is no longer maintained.
 	 * @property {string} description
 	 * @property {{href: string, icon: string, text: string}[]} links
@@ -17,6 +19,7 @@
 		image = undefined,
 		images = undefined,
 		title,
+		activity = undefined,
 		archived = false,
 		description,
 		links,
@@ -72,6 +75,9 @@
 				</div>
 			</div>
 			<p class="project-category pb-2 pt-4">{description}</p>
+			{#if activity}
+				<p class="text-sm text-base-content/70 pb-2">{activityLine(activity)}</p>
+			{/if}
 		</div>
 		<div>
 			<p class="text-md font-semibold pb-2">Technologies:</p>
