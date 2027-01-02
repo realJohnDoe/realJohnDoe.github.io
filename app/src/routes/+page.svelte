@@ -1,4 +1,6 @@
 <script>
+	import { onMount } from 'svelte';
+	import { loadActivity } from '#lib/activity.js';
 	import MainLayout from '#lib/MainLayout.svelte';
 	import PortfolioCard from '#lib/PortfolioCard.svelte';
 	import kenpoImg from '#lib/images/kenpo-notes.jpg';
@@ -211,6 +213,20 @@
 		}
 	];
 
+	/** @type {import('#lib/activity.js').Activity} */
+	let activity = $state({});
+	onMount(async () => {
+		activity = await loadActivity();
+	});
+
+	/** Archived projects show no activity. @param {(typeof projects)[number]} project */
+	const activityOf = (project) =>
+		project.archived
+			? undefined
+			: project.links
+					.map((link) => activity[link.href.replace('https://github.com/', '')])
+					.find(Boolean);
+
 	// Each line of `lines` is a string or a snippet; lines are separated by <br />.
 	const experience = [
 		{
@@ -363,9 +379,18 @@
 	<div class="card bg-base-300 shadow-xl flex flex-col" id="projects">
 		<div class="card-body p-4 md:p-6">
 			<h2 class="text-2xl pb-2">Side Projects</h2>
+
+			<p class="pb-3">
+				Most of these are maintained with Joe's Workshop: see
+				<a class="link-accent" href="https://realjohndoe.github.io/joes-workshop/">what's open</a>
+				and
+				<a class="link-accent" href="https://realjohndoe.github.io/joes-workshop/throughput.html">
+					what got merged
+				</a>.
+			</p>
 			<div class="grid md:grid-cols-2 gap-4">
 				{#each projects as project (project.title)}
-					<PortfolioCard {...project} />
+					<PortfolioCard {...project} activity={activityOf(project)} />
 				{/each}
 			</div>
 		</div>
