@@ -1,0 +1,1 @@
+import{D as e,L as t,M as n,P as r,m as i,nt as a,q as o,w as s,y as c}from"./DY34yf4K.js";var l=r(`<div><!></div>`);function u(r,u){let d=i(u,`class`,3,``);var f=l(),p=t(f);e(p,()=>u.children),a(f),o(()=>c(f,1,s([`lg:p-2 lg:py-6 flex flex-col gap-4 lg:gap-8`,d()]))),n(r,f)}export{u as t};
